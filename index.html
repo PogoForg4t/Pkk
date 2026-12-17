@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Reader - Manga Reader</title>
+    <link rel="stylesheet" href="index.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body class="dark-theme">
+
+    <!-- pala -->
+        <header class="navbar">
+        <div class="logo" style="display: flex; align-items: center; gap: 8px;">
+        <img src="Johnicon.png" alt="Logo" style="width: 30px; height: 30px; object-fit: contain;">
+        John<span>Reader</span>
+    </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari manga favoritmu...">
+            <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <div class="nav-links">
+           <nav class="nav-menu">
+    <a href="#" id="navHome" class="nav-link active">Home</a>
+    <a href="#" id="navBookmark" class="nav-link">Bookmark</a>
+    <a href="#" id="navHistory" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+</nav>
+            <button class="theme-toggle" id="themeToggle" title="Ganti Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="btn-login" id="loginBtn">Login / Daftar</button>
+        </div>
+    </header>
+
+   
+       <!-- banner html -->
+    <section class="pkk-banner">
+        <div class="banner-content">
+            <span class="badge">Trending #1</span>
+            <h2>Platform Baca Manga John Reader</h2>
+            <p>Nikmati ribuan koleksi manga pilihan secara gratis dan nyaman.</p>
+        </div>
+    </section>
+
+    
+
+       <!-- daftar animek -->
+    <main class="container">
+        <h3 class="section-title"><i class="fa-solid fa-fire"></i> Koleksi Manga</h3>
+            <!-- kategori nya -->
+        <div class="genre-filter" style="display: flex; gap: 10px; margin: 20px 5%; flex-wrap: wrap;">
+            <button class="btn-genre active" onclick="filterByGenre('All')">Semua</button>
+            <button class="btn-genre" onclick="filterByGenre('Action')">Action</button>
+            <button class="btn-genre" onclick="filterByGenre('Adventure')">Adventure</button>
+            <button class="btn-genre" onclick="filterByGenre('Comedy')">Comedy</button>
+            <button class="btn-genre" onclick="filterByGenre('Romance')">Romance</button>
+            <button class="btn-genre" onclick="filterByGenre('School')">School</button>
+        </div>
+        <div class="manga-grid" id="mangaGrid">
+        </div>
+    </main>
+
+       <!-- login nya -->
+    <div class="modal" id="loginModal">
+        <div class="modal-card">
+            <button class="close-btn" id="closeLogin">&times;</button>
+            <h3>Masuk Akun</h3>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Username / Email</label>
+                    <input type="text" name="username" placeholder="Masukkan username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+            <p style="margin-top: 15px; text-align: center; font-size: 0.9rem;">
+                Belum punya akun? <a href="#" id="toRegister" style="color: var(--primary);">Daftar disini</a>
+            </p>
+        </div>
+    </div>
+
+        <!-- daftar akun -->
+    <div class="modal" id="registerModal">
+        <div class="modal-card">
+            <button class="close-btn" id="closeRegister">&times;</button>
+            <h3>Buat Akun Baru</h3>
+            <form id="registerForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Buat username" required>
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="nama@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Buat password" required>
+                </div>
+                <button type="submit" class="btn-submit">Daftar Akun</button>
+            </form>
+            <p style="margin-top: 15px; text-align: center; font-size: 0.9rem;">
+                Sudah punya akun? <a href="#" id="toLogin" style="color: var(--primary);">Login disini</a>
+            </p>
+        </div>
+    </div>
+
+        <!-- open manga -->
+    <div class="reader-modal" id="readerModal">
+        <div class="reader-header">
+            <h4 id="readerTitle">Judul Manga - Chapter 1</h4>
+            <button class="close-btn" id="closeReader">&times;</button>
+        </div>
+        <div class="reader-content" id="readerPages">
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 John Reader.</p>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
